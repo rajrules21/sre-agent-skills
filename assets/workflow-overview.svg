@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 248" width="1200" height="248" role="img" aria-label="SRE Agent Skills Workflow Overview">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161f30"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Outer container -->
+  <rect width="1200" height="248" rx="16" fill="#0d1117" stroke="#263244" stroke-width="1.5"/>
+
+  <!-- Subtle top label -->
+  <text x="42" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#64748b">EXECUTION PIPELINE  •  READ-ONLY &amp; ADVISORY</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 56)">
+    <rect width="248" height="156" rx="12" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+    <rect width="248" height="4" rx="2" fill="#f59e0b"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fbbf24">STEP 01</text>
+    <!-- Document icon -->
+    <g transform="translate(206, 18)" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2h9l5 5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+      <path d="M13 2v5h5M6 12h8M6 16h5"/>
+    </g>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">Noisy Input</text>
+    <text x="20" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Status pages &amp; changelogs</text>
+    <text x="20" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Terraform plans &amp; IaC PRs</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">CVEs, CI logs &amp; pod dumps</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="292" y1="134" x2="320" y2="134" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(328, 56)">
+    <rect width="248" height="156" rx="12" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+    <rect width="248" height="4" rx="2" fill="#38bdf8"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7dd3fc">STEP 02</text>
+    <!-- Layers icon -->
+    <g transform="translate(206, 18)" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="10 2 2 6.5 10 11 18 6.5 10 2"/>
+      <polyline points="2 11 10 15.5 18 11"/>
+      <polyline points="2 15.5 10 20 18 15.5"/>
+    </g>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">SKILL.md Engine</text>
+    <text x="20" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Chrome Skills (/ or auto)</text>
+    <text x="20" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Antigravity &amp; Gemini CLI</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Claude Code &amp; Cursor</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="584" y1="134" x2="612" y2="134" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(620, 56)">
+    <rect width="248" height="156" rx="12" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+    <rect width="248" height="4" rx="2" fill="#10b981"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#6ee7b7">STEP 03</text>
+    <!-- Shield icon -->
+    <g transform="translate(206, 18)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 2l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V5l7-3z"/>
+      <polyline points="7 11 9.2 13.2 13.5 8.5"/>
+    </g>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">SRE Guardrails</text>
+    <text x="20" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">No invented flags or RCAs</text>
+    <text x="20" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Secrets -&gt; [REDACTED]</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Read-only, zero side effects</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="876" y1="134" x2="904" y2="134" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(912, 56)">
+    <rect width="252" height="156" rx="12" fill="url(#cardBg)" stroke="#334155" stroke-width="1.2"/>
+    <rect width="252" height="4" rx="2" fill="#a78bfa"/>
+    <text x="20" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#c4b5fd">STEP 04</text>
+    <!-- Check-list icon -->
+    <g transform="translate(210, 18)" fill="none" stroke="#a78bfa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="16" height="16" rx="3"/>
+      <polyline points="6 10.2 8.7 12.8 14 7.5"/>
+    </g>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.5" font-weight="700" fill="#f8fafc">Actionable Brief</text>
+    <text x="20" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">GO / HOLD risk verdict</text>
+    <text x="20" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Exact root cause &amp; fix</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" fill="#94a3b8">Copy-paste ops checklist</text>
+  </g>
+</svg>

@@ -1,9 +1,13 @@
-# SRE Agent Skills
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="SRE Agent Skills Banner" width="100%" />
+</p>
 
-[![Validate Skills](https://github.com/rajrules21/sre-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/rajrules21/sre-agent-skills/actions/workflows/validate.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Standard: SKILL.md](https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-green.svg)](https://agentskills.io/)
-[![Compatible: Chrome Skills](https://img.shields.io/badge/Chrome-Skills%20Ready-4285F4?logo=googlechrome&logoColor=white)](chrome://skills/yourSkills)
+<p align="center">
+  <a href="https://github.com/rajrules21/sre-agent-skills/actions/workflows/validate.yml"><img src="https://github.com/rajrules21/sre-agent-skills/actions/workflows/validate.yml/badge.svg" alt="Validate Skills" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <a href="https://agentskills.io/"><img src="https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-green.svg" alt="Standard: SKILL.md" /></a>
+  <a href="#1-google-chrome-chromeskillsyourskills"><img src="https://img.shields.io/badge/Chrome-Skills%20Ready-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome Skills Ready" /></a>
+</p>
 
 A curated, production-minded pack of **14 reusable `SKILL.md` operational workflows** spanning the full **Site Reliability Engineering (SRE), Platform Engineering, DevSecOps, and FinOps lifecycle**.
 
@@ -24,12 +28,9 @@ Every skill here applies **three strict engineering guardrails**:
 
 ## Workflow Overview
 
-```mermaid
-flowchart LR
-    A["Noisy Engineering Context<br/>(Status, PR, Plan, Dockerfile, Alerts, Logs)"] --> B["SKILL.md<br/>(Chrome Skills / Agent Runtime)"]
-    B --> C["Guardrails<br/>(No Hallucination + Secret Redaction)"]
-    C --> D["Structured SRE Brief<br/>(Verdict, Risk, Fix, Checklist)"]
-```
+<p align="center">
+  <img src="assets/workflow-overview.svg" alt="SRE Agent Skills Workflow Overview" width="100%" />
+</p>
 
 ---
 
@@ -103,6 +104,9 @@ sre-agent-skills/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/new-skill.yml   # Structured skill proposal template
 │   └── workflows/validate.yml         # CI: SKILL.md schema, link & secret checks
+├── assets/
+│   ├── hero-banner.svg                # README header visual
+│   └── workflow-overview.svg          # 4-stage SRE execution pipeline diagram
 ├── examples/                          # Anonymized real-world input/output samples
 ├── scripts/
 │   └── validate_skills.py             # Zero-dependency repo validator
