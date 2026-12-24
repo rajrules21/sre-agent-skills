@@ -5,7 +5,7 @@
 [![Standard: SKILL.md](https://img.shields.io/badge/Standard-Agent%20Skills%20(SKILL.md)-green.svg)](https://agentskills.io/)
 [![Compatible: Chrome Skills](https://img.shields.io/badge/Chrome-Skills%20Ready-4285F4?logo=googlechrome&logoColor=white)](chrome://skills/yourSkills)
 
-A curated, production-minded pack of **8 reusable `SKILL.md` operational workflows** for **Site Reliability Engineers (SRE), Platform Engineers, and DevOps/DevSecOps teams**.
+A curated, production-minded pack of **14 reusable `SKILL.md` operational workflows** spanning the full **Site Reliability Engineering (SRE), Platform Engineering, DevSecOps, and FinOps lifecycle**.
 
 Follows the open **Agent Skills (`SKILL.md`)** format so every skill works directly inside **Google Chrome (`chrome://skills/yourSkills`)**, **Antigravity**, **Gemini CLI**, **Claude Code**, **Cursor**, and any compatible agent runtime—no fragile browser extensions or vendor lock-in.
 
@@ -13,12 +13,12 @@ Follows the open **Agent Skills (`SKILL.md`)** format so every skill works direc
 
 ## Why This Exists
 
-Day-to-day infrastructure work burns hours parsing noisy pages: repetitive status-page apologies, massive changelogs, dense cloud pricing footnotes, 2,000-line CI logs, and sprawling GitHub Issues.
+Day-to-day infrastructure work burns hours parsing noisy pages: repetitive status-page apologies, massive changelogs, dense cloud pricing footnotes, 2,000-line CI logs, risky Terraform plans, and `CrashLoopBackOff` dumps.
 
 Every skill here applies **three strict engineering guardrails**:
-1. **Zero hallucination:** Missing root causes, IAM permissions, CVE fixes, or regional pricing must be marked explicitly (`Not yet disclosed` / `Verify against docs`)—never invented.
-2. **Secret-leak protection:** If a pasted or visible CI log/diff accidentally exposes a token or key, skills instruct the model to emit `[REDACTED]` and raise an immediate rotation warning.
-3. **Read-only & advisory:** Skills summarize, review, and diagnose—they never modify cloud state or run destructive commands.
+1. **Zero hallucination:** Missing root causes, IAM permissions, CVE fixes, plan counts, or regional pricing must be marked explicitly (`Not yet disclosed` / `Verify against docs`)—never invented.
+2. **Secret-leak protection:** If a pasted or visible CI log/diff/policy accidentally exposes a token or key, skills instruct the model to emit `[REDACTED]` and raise an immediate rotation warning.
+3. **Read-only & advisory:** Skills summarize, audit, and diagnose—they never modify cloud state or run destructive commands.
 
 ---
 
@@ -26,27 +26,42 @@ Every skill here applies **three strict engineering guardrails**:
 
 ```mermaid
 flowchart LR
-    A["Noisy Browser Page<br/>(Status, PR, CVE, Pricing, CI Log)"] --> B["SKILL.md<br/>(Chrome Skills / Agent Runtime)"]
+    A["Noisy Engineering Context<br/>(Status, PR, Plan, Dockerfile, Alerts, Logs)"] --> B["SKILL.md<br/>(Chrome Skills / Agent Runtime)"]
     B --> C["Guardrails<br/>(No Hallucination + Secret Redaction)"]
-    C --> D["Structured SRE Brief<br/>(Impact, Risk, Fix, Checklist)"]
+    C --> D["Structured SRE Brief<br/>(Verdict, Risk, Fix, Checklist)"]
 ```
 
 ---
 
-## Skill Catalog (8 Production Workflows)
+## Skill Catalog (14 Lifecycle Workflows)
 
+### Build, Ship & Secure
 | Skill | Use It On | Key Output | Chrome Auto-Apply? |
 | :--- | :--- | :--- | :--- |
-| [**`incident-outage-digest`**](skills/incident-outage-digest/SKILL.md) | Status pages, outage updates, post-mortems | Impact, UTC+IST timeline, root cause, fix/action, prevention takeaways | Optional (Recommended) |
-| [**`release-notes-triage`**](skills/release-notes-triage/SKILL.md) | Kubernetes, Terraform, Docker, cloud changelogs | Upgrade risk, breaking changes, deprecations, CVEs/SBOM flags, checklist | Optional (Recommended) |
-| [**`cve-advisory-impact`**](skills/cve-advisory-impact/SKILL.md) | NVD, GitHub Security Advisories, vendor bulletins | Exploitability vs. CVSS, affected/fixed versions, container/SBOM rebuild check | Optional (Recommended) |
+| [**`dockerfile-sbom-hardener`**](skills/dockerfile-sbom-hardener/SKILL.md) | Dockerfiles, container repos, build configs | Multi-stage, non-root, pinning, drop-in rewrite, **Syft/Trivy SBOM CI snippet** | Manual (`/` trigger) |
 | [**`github-iac-pr-reviewer`**](skills/github-iac-pr-reviewer/SKILL.md) | Terraform, Helm, K8s YAML, Dockerfile, CI PRs | Destructive replacements, IAM/network risks, unpinned `:latest` tags, SBOM hygiene | Manual (`/` trigger) |
+| [**`terraform-plan-auditor`**](skills/terraform-plan-auditor/SKILL.md) | `terraform plan` / `tofu plan` logs & PR comments | `GO` / `HOLD` verdict, `-/+` replacements, state/data-loss risks, `prevent_destroy` checks | Manual (`/` trigger) |
+| [**`iam-policy-least-privilege`**](skills/iam-policy-least-privilege/SKILL.md) | AWS IAM JSON, Azure RBAC, GCP/K8s RBAC | Wildcard & privilege-escalation paths, OIDC vs. static keys, scoped policy draft | Manual (`/` trigger) |
+| [**`cve-advisory-impact`**](skills/cve-advisory-impact/SKILL.md) | NVD, GitHub Security Advisories, vendor bulletins | Exploitability vs. CVSS, affected/fixed versions, container/SBOM rebuild check | Optional (Recommended) |
+| [**`release-notes-triage`**](skills/release-notes-triage/SKILL.md) | Kubernetes, Terraform, Docker, cloud changelogs | Upgrade risk, breaking changes, deprecations, CVEs/SBOM flags, checklist | Optional (Recommended) |
+
+### Observe, Govern & Document
+| Skill | Use It On | Key Output | Chrome Auto-Apply? |
+| :--- | :--- | :--- | :--- |
+| [**`promql-alert-noise-auditor`**](skills/promql-alert-noise-auditor/SKILL.md) | Prometheus/Alertmanager rules, Grafana alerts | Alert-fatigue check (`for:`, symptom vs. cause, cardinality), cleaner rule rewrite | Manual (`/` trigger) |
 | [**`cloud-pricing-gotchas`**](skills/cloud-pricing-gotchas/SKILL.md) | AWS, Azure, GCP, Cloudflare pricing pages | Headline rates, hidden egress/NAT/idle traps, free-tier cliffs, FinOps levers | Manual (`/` trigger) |
-| [**`tech-thread-signal-extractor`**](skills/tech-thread-signal-extractor/SKILL.md) | GitHub Issues, Stack Overflow, Reddit threads | Exact error, root cause, confirmed fix vs. unverified workaround, caveats | Manual (`/` trigger) |
-| [**`cicd-job-failure-diagnoser`**](skills/cicd-job-failure-diagnoser/SKILL.md) | Failing GitHub Actions, ADO, GitLab CI logs | First real root error, category, secret-leak warning, exact YAML/CLI fix | Manual (`/` trigger) |
 | [**`runbook-docs-converter`**](skills/runbook-docs-converter/SKILL.md) | Dense vendor setup & migration docs | 5-step runbook: prereqs/IAM, dry-run, apply, verify, rollback + doc gaps | Manual (`/` trigger) |
 
-> **Tip:** Enable **auto-apply** in Chrome only for narrow page types (status pages, release notes, CVEs). Keep PR review, log diagnosis, and runbook conversion on manual `/` trigger so they only run when you want them.
+### Triage, Debug & Learn
+| Skill | Use It On | Key Output | Chrome Auto-Apply? |
+| :--- | :--- | :--- | :--- |
+| [**`k8s-pod-crash-triage`**](skills/k8s-pod-crash-triage/SKILL.md) | `kubectl describe`, events, pod logs | Exit code meaning (`137`/`143`/`1`), root cause, read-only debug cmds, YAML fix | Manual (`/` trigger) |
+| [**`cicd-job-failure-diagnoser`**](skills/cicd-job-failure-diagnoser/SKILL.md) | Failing GitHub Actions, ADO, GitLab CI logs | First real root error, category, secret-leak warning, exact YAML/CLI fix | Manual (`/` trigger) |
+| [**`incident-outage-digest`**](skills/incident-outage-digest/SKILL.md) | Status pages, outage updates, post-mortems | Impact, UTC+IST timeline, root cause, fix/action, prevention takeaways | Optional (Recommended) |
+| [**`blameless-postmortem-reviewer`**](skills/blameless-postmortem-reviewer/SKILL.md) | Draft RCAs / incident retrospectives | Pillar audit, 5-Whys depth, blameless rewrites, owned action items & retro questions | Manual (`/` trigger) |
+| [**`tech-thread-signal-extractor`**](skills/tech-thread-signal-extractor/SKILL.md) | GitHub Issues, Stack Overflow, Reddit threads | Exact error, root cause, confirmed fix vs. unverified workaround, caveats | Manual (`/` trigger) |
+
+> **Tip:** Enable **auto-apply** in Chrome only for narrow page types (status pages, release notes, CVEs). Keep PR review, Terraform plans, logs, IAM policies, and post-mortems on manual `/` trigger so they only run when you ask.
 
 ---
 
@@ -57,6 +72,8 @@ See exact input → output formatting on anonymized, realistic SRE scenarios:
 - [**Incident & Outage Digest Example**](examples/incident-outage-digest-example.md) — Regional DNS/ingress `503` outage distilled into UTC+IST timeline, scope, fix, and canary takeaways.
 - [**Release Notes Triage Example**](examples/release-notes-triage-example.md) — Kubernetes ingress minor bump surfacing a removed flag, changed default, and High-severity OpenSSL CVE/SBOM rebuild.
 - [**CI/CD Failure Diagnoser Example**](examples/cicd-job-failure-diagnoser-example.md) — Terraform remote state lock failure separated from cascading `exit code 1` noise, with safe `force-unlock` and `concurrency` YAML fix.
+- [**Kubernetes Pod Crash Triage Example**](examples/k8s-pod-crash-triage-example.md) — `CrashLoopBackOff` / `OOMKilled` (exit code `137`) broken down into evidence, read-only debug commands, and safe resource fix.
+- [**Terraform Plan Auditor Example**](examples/terraform-plan-auditor-example.md) — Catching a silent RDS database replacement (`-/+`) and `0.0.0.0/0` ingress widening with a clear `HOLD` verdict.
 
 ---
 
@@ -89,15 +106,21 @@ sre-agent-skills/
 ├── examples/                          # Anonymized real-world input/output samples
 ├── scripts/
 │   └── validate_skills.py             # Zero-dependency repo validator
-├── skills/                            # 8 standalone SKILL.md packages
+├── skills/                            # 14 standalone SKILL.md packages
+│   ├── blameless-postmortem-reviewer/SKILL.md
 │   ├── cicd-job-failure-diagnoser/SKILL.md
 │   ├── cloud-pricing-gotchas/SKILL.md
 │   ├── cve-advisory-impact/SKILL.md
+│   ├── dockerfile-sbom-hardener/SKILL.md
 │   ├── github-iac-pr-reviewer/SKILL.md
+│   ├── iam-policy-least-privilege/SKILL.md
 │   ├── incident-outage-digest/SKILL.md
+│   ├── k8s-pod-crash-triage/SKILL.md
+│   ├── promql-alert-noise-auditor/SKILL.md
 │   ├── release-notes-triage/SKILL.md
 │   ├── runbook-docs-converter/SKILL.md
-│   └── tech-thread-signal-extractor/SKILL.md
+│   ├── tech-thread-signal-extractor/SKILL.md
+│   └── terraform-plan-auditor/SKILL.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
