@@ -1,0 +1,34 @@
+name: Propose a New SRE Skill
+description: Suggest a new reusable SKILL.md workflow for SRE, Platform, DevSecOps, or FinOps tasks.
+title: "[Skill]: "
+labels: ["enhancement", "new-skill"]
+body:
+  - type: input
+    id: skill_name
+    attributes:
+      label: Proposed skill name (kebab-case)
+      placeholder: e.g. helm-chart-diff-review
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Operational pain point
+      description: What repetitive reading/triage task does this eliminate?
+      placeholder: e.g. Comparing Helm values defaults across major chart upgrades takes 20 minutes of skimming...
+    validations:
+      required: true
+  - type: textarea
+    id: target_pages
+    attributes:
+      label: Target pages / sources
+      placeholder: GitHub PRs, Grafana docs, AWS pricing pages, NVD advisories...
+    validations:
+      required: true
+  - type: textarea
+    id: output_sections
+    attributes:
+      label: Expected output format
+      placeholder: List the key sections or checklist items the skill should produce.
+    validations:
+      required: false
