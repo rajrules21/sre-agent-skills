@@ -9,7 +9,7 @@
   <a href="#1-google-chrome-chromeskillsyourskills"><img src="https://img.shields.io/badge/Chrome-Skills%20Ready-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome Skills Ready" /></a>
 </p>
 
-A curated, production-minded pack of **14 reusable `SKILL.md` operational workflows** spanning the full **Site Reliability Engineering (SRE), Platform Engineering, DevSecOps, and FinOps lifecycle**.
+A curated, production-minded pack of **16 reusable `SKILL.md` operational workflows** spanning the full **Site Reliability Engineering (SRE), Platform Engineering, DevSecOps, and FinOps lifecycle**.
 
 Follows the open **Agent Skills (`SKILL.md`)** format so every skill works directly inside **Google Chrome (`chrome://skills/yourSkills`)**, **Antigravity**, **Gemini CLI**, **Claude Code**, **Cursor**, and any compatible agent runtime—no fragile browser extensions or vendor lock-in.
 
@@ -21,7 +21,7 @@ Day-to-day infrastructure work burns hours parsing noisy pages: repetitive statu
 
 Every skill here applies **three strict engineering guardrails**:
 1. **Zero hallucination:** Missing root causes, IAM permissions, CVE fixes, plan counts, or regional pricing must be marked explicitly (`Not yet disclosed` / `Verify against docs`)—never invented.
-2. **Secret-leak protection:** If a pasted or visible CI log/diff/policy accidentally exposes a token or key, skills instruct the model to emit `[REDACTED]` and raise an immediate rotation warning.
+2. **Secret-leak protection (with explicit boundary):** If a pasted or visible CI log/diff/policy accidentally exposes a token or key, skills instruct the model to emit `[REDACTED]` and raise an immediate rotation warning. **Important:** Prompt-only rules run *after* text is sent to your model provider—they are **post-ingestion output hygiene**, not a complete pre-LLM prevention boundary. Always scrub logs locally first using [`scripts/scrub_secrets.py`](scripts/scrub_secrets.py) or `gitleaks` before feeding data to any remote LLM.
 3. **Read-only & advisory:** Skills summarize, audit, and diagnose—they never modify cloud state or run destructive commands.
 
 ---
@@ -34,7 +34,7 @@ Every skill here applies **three strict engineering guardrails**:
 
 ---
 
-## Skill Catalog (14 Lifecycle Workflows)
+## Skill Catalog (16 Lifecycle Workflows)
 
 ### Build, Ship & Secure
 | Skill | Use It On | Key Output | Chrome Auto-Apply? |
@@ -45,11 +45,13 @@ Every skill here applies **three strict engineering guardrails**:
 | [**`iam-policy-least-privilege`**](skills/iam-policy-least-privilege/SKILL.md) | AWS IAM JSON, Azure RBAC, GCP/K8s RBAC | Wildcard & privilege-escalation paths, OIDC vs. static keys, scoped policy draft | Manual (`/` trigger) |
 | [**`cve-advisory-impact`**](skills/cve-advisory-impact/SKILL.md) | NVD, GitHub Security Advisories, vendor bulletins | Exploitability vs. CVSS, affected/fixed versions, container/SBOM rebuild check | Optional (Recommended) |
 | [**`release-notes-triage`**](skills/release-notes-triage/SKILL.md) | Kubernetes, Terraform, Docker, cloud changelogs | Upgrade risk, breaking changes, deprecations, CVEs/SBOM flags, checklist | Optional (Recommended) |
+| [**`k8s-api-deprecation-check`**](skills/k8s-api-deprecation-check/SKILL.md) | K8s YAML, Helm templates, EKS/AKS/GKE upgrade notes | Removed/deprecated `apiVersion` catches, Helm `mapkubeapis` tips, spec migration diffs | Manual (`/` trigger) |
 
 ### Observe, Govern & Document
 | Skill | Use It On | Key Output | Chrome Auto-Apply? |
 | :--- | :--- | :--- | :--- |
 | [**`promql-alert-noise-auditor`**](skills/promql-alert-noise-auditor/SKILL.md) | Prometheus/Alertmanager rules, Grafana alerts | Alert-fatigue check (`for:`, symptom vs. cause, cardinality), cleaner rule rewrite | Manual (`/` trigger) |
+| [**`slo-burn-rate-auditor`**](skills/slo-burn-rate-auditor/SKILL.md) | SLO configs, burn-rate alerts, paging history | Multi-window burn coverage, low-RPS guards, `page` vs. `ticket` tuning | Manual (`/` trigger) |
 | [**`cloud-pricing-gotchas`**](skills/cloud-pricing-gotchas/SKILL.md) | AWS, Azure, GCP, Cloudflare pricing pages | Headline rates, hidden egress/NAT/idle traps, free-tier cliffs, FinOps levers | Manual (`/` trigger) |
 | [**`runbook-docs-converter`**](skills/runbook-docs-converter/SKILL.md) | Dense vendor setup & migration docs | 5-step runbook: prereqs/IAM, dry-run, apply, verify, rollback + doc gaps | Manual (`/` trigger) |
 
@@ -109,8 +111,9 @@ sre-agent-skills/
 │   └── workflow-overview.svg          # 4-stage SRE execution pipeline diagram
 ├── examples/                          # Anonymized real-world input/output samples
 ├── scripts/
+│   ├── scrub_secrets.py               # Zero-dependency local pre-LLM log & config secret scrubber
 │   └── validate_skills.py             # Zero-dependency repo validator
-├── skills/                            # 14 standalone SKILL.md packages
+├── skills/                            # 16 standalone SKILL.md packages
 │   ├── blameless-postmortem-reviewer/SKILL.md
 │   ├── cicd-job-failure-diagnoser/SKILL.md
 │   ├── cloud-pricing-gotchas/SKILL.md
@@ -119,13 +122,16 @@ sre-agent-skills/
 │   ├── github-iac-pr-reviewer/SKILL.md
 │   ├── iam-policy-least-privilege/SKILL.md
 │   ├── incident-outage-digest/SKILL.md
+│   ├── k8s-api-deprecation-check/SKILL.md
 │   ├── k8s-pod-crash-triage/SKILL.md
 │   ├── promql-alert-noise-auditor/SKILL.md
 │   ├── release-notes-triage/SKILL.md
 │   ├── runbook-docs-converter/SKILL.md
+│   ├── slo-burn-rate-auditor/SKILL.md
 │   ├── tech-thread-signal-extractor/SKILL.md
 │   └── terraform-plan-auditor/SKILL.md
 ├── CONTRIBUTING.md
+├── CONTRIBUTORS.md
 ├── LICENSE
 ├── README.md
 └── SECURITY.md
@@ -147,11 +153,29 @@ Run it locally with Python 3 (no external packages needed):
 python scripts/validate_skills.py
 ```
 
+### Pre-LLM Secret Scrubbing (Pre-Paste vs. Post-Ingestion Boundary)
+
+Upstream CI hygiene (OIDC auth, masked CI variables, and avoiding raw env dumps) should keep secrets out of logs in the first place. When debugging messy crash or CI logs with an AI assistant, understand the exact security boundary:
+
+- **`SKILL.md` `[REDACTED]` is not a pre-LLM firewall:** By the time an assistant prints `[REDACTED]`, the raw text from your open browser tab or pasted prompt has **already crossed the wire to the LLM provider**. In-skill redaction is a last-resort safety net to avoid echoing leaked secrets into tickets/summaries and force credential rotation.
+- **Scrub locally first:** Sanitize raw log files on your machine *before* pasting them into Chrome or any cloud LLM:
+
+```bash
+# Option 1: Built-in zero-dependency scrubber (reads file or stdin)
+python scripts/scrub_secrets.py raw-ci.log > clean-ci.log
+# Windows / macOS clipboard pipe example:
+cat raw-ci.log | python scripts/scrub_secrets.py | clip
+
+# Option 2: Scan a log directory locally with gitleaks before sharing
+gitleaks detect --no-git -s ./logs -v
+```
+
 ---
 
 ## Contributing & Security
 
 - Propose a new skill via the [New Skill issue template](.github/ISSUE_TEMPLATE/new-skill.yml) or read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Community ideas and security reviews are recognized in [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
 - Always scrub tokens, private keys, and internal account IDs before passing production data to external LLMs. See [`SECURITY.md`](SECURITY.md).
 
 ## License

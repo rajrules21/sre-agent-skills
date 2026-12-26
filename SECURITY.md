@@ -5,12 +5,15 @@
 Every skill in this repository is designed to be **read-only and advisory**:
 
 - Skills never execute shell commands, modify cloud infrastructure, or rotate credentials autonomously.
-- Skills instruct AI assistants to **redact accidentally exposed secrets/tokens** (`[REDACTED]`) rather than repeating them in outputs.
+- Skills instruct AI assistants to emit `[REDACTED]` if an exposed token appears, **strictly as post-ingestion output hygiene and a rotation trigger**—prompt instructions cannot intercept open browser tab text or pasted logs before they reach your LLM provider.
 - Skills enforce **no-fabrication guardrails** (missing root causes, CVE fixes, or IAM permissions must be flagged explicitly instead of guessed).
 
-## Before Sharing Logs or PRs
+## Before Sharing Logs or PRs (Pre-LLM Boundary)
 
-Always scrub sensitive tokens, private keys, customer PII, and internal account identifiers before feeding production logs, status reports, or Terraform plans into any browser-based or cloud LLM tool.
+`SKILL.md` redaction is **not** a substitute for upstream CI secret hygiene (OIDC, masked CI secrets) or client-side scrubbing. Always sanitize sensitive tokens, private keys, customer PII, and internal account identifiers **locally first** before feeding production logs, status reports, or Terraform plans into any browser-based or cloud LLM tool:
+
+- Use the included zero-dependency scrubber: `python scripts/scrub_secrets.py raw.log > clean.log`
+- Or run `gitleaks detect --no-git -s ./logs` prior to sharing.
 
 ## Reporting a Vulnerability
 

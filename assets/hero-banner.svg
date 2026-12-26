@@ -42,7 +42,7 @@
     <text x="20" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#34d399">[PASS] k8s-pod-crash-triage</text>
     <text x="20" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#34d399">[PASS] terraform-plan-auditor</text>
     <text x="20" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#34d399">[PASS] dockerfile-sbom-hardener</text>
-    <text x="20" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#38bdf8">14/14 skills verified • CI green</text>
+    <text x="20" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#38bdf8">16/16 skills verified • CI green</text>
   </g>
 
   <!-- Eyebrow pill -->
@@ -56,7 +56,7 @@
   <text x="52" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2" fill="#f8fafc">SRE Agent Skills</text>
 
   <!-- Subtitle -->
-  <text x="52" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="400" fill="#94a3b8">14 production-ready SKILL.md workflows across Build, Secure, Observe &amp; Triage</text>
+  <text x="52" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="400" fill="#94a3b8">16 production-ready SKILL.md workflows across Build, Secure, Observe &amp; Triage</text>
   <text x="52" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="400" fill="#64748b">Chrome Skills (chrome://skills)  •  Antigravity  •  Gemini CLI  •  Claude Code  •  Cursor</text>
 
   <!-- Feature pills -->
