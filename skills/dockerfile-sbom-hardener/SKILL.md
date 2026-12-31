@@ -26,6 +26,7 @@ Inspect the visible `Dockerfile` (and optional `.dockerignore` / CI build snippe
 
 ### Hardening Score & Verdict
 - **Production Readiness:** <Strong | Needs Hardening | Unsafe for Prod>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Top 3 Issues:** <1-line bullets>
 
 ### Findings Checklist
@@ -39,4 +40,5 @@ Inspect the visible `Dockerfile` (and optional `.dockerignore` / CI build snippe
 
 ## Rules
 - Never fabricate app startup commands or hidden build dependencies—flag assumptions clearly as `Verify against repo`.
+- If `Input Complete?` is `Partial / Truncated` (for example `.dockerignore` or multi-stage context is missing), state the gap explicitly instead of claiming `Strong`.
 - Never claim a rewrite removes all CVEs without running a real image scan.

@@ -27,6 +27,7 @@ Evaluate the visible Prometheus alert rule YAML, PromQL query, Alertmanager conf
 
 ### Noise & Reliability Verdict
 - **Alert Quality:** <Production-Ready | Noisy / Flappy | Blind Spot Risk | Broken Query>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Primary Issue:** <1-line summary>
 
 ### Findings
@@ -39,5 +40,5 @@ Evaluate the visible Prometheus alert rule YAML, PromQL query, Alertmanager conf
 - What to test before paging on-call (e.g. `promtool check rules`, run query over the past 14–30 days to count historical fires, route to Slack warning first before PagerDuty).
 
 ## Rules
-- Never fabricate metric names or label keys that aren't in the rule—flag missing labels clearly as `Verify metric schema`.
+- Never fabricate metric names or label keys that aren't in the rule—flag missing labels clearly as `Verify metric schema`, and withhold `Production-Ready` if `Input Complete?` is `Partial / Truncated`.
 - Keep SLO burn-rate suggestions practical and proportional (don't force multi-window burn-rate alerts onto simple cron/heartbeat checks).

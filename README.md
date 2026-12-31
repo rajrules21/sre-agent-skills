@@ -19,10 +19,11 @@ Follows the open **Agent Skills (`SKILL.md`)** format so every skill works direc
 
 Day-to-day infrastructure work burns hours parsing noisy pages: repetitive status-page apologies, massive changelogs, dense cloud pricing footnotes, 2,000-line CI logs, risky Terraform plans, and `CrashLoopBackOff` dumps.
 
-Every skill here applies **three strict engineering guardrails**:
-1. **Zero hallucination:** Missing root causes, IAM permissions, CVE fixes, plan counts, or regional pricing must be marked explicitly (`Not yet disclosed` / `Verify against docs`)—never invented.
+Every skill here applies **four strict engineering guardrails**:
+1. **Zero hallucination & `Input Complete?` contract:** Every output declares **`Input Complete?`** (`Yes | Partial / Truncated — N lines / ~B bytes visible`). Missing root causes, IAM permissions, CVE fixes, or regional rates must be marked explicitly (`Not yet disclosed` / `Verify against docs`)—never invented—and truncated plans/diffs must downgrade to `HOLD` rather than giving an unqualified `GO` or `PASS`.
 2. **Secret-leak protection (with explicit boundary):** If a pasted or visible CI log/diff/policy accidentally exposes a token or key, skills instruct the model to emit `[REDACTED]` and raise an immediate rotation warning. **Important:** Prompt-only rules run *after* text is sent to your model provider—they are **post-ingestion output hygiene**, not a complete pre-LLM prevention boundary. Always scrub logs locally first using [`scripts/scrub_secrets.py`](scripts/scrub_secrets.py) or `gitleaks` before feeding data to any remote LLM.
-3. **Read-only & advisory:** Skills summarize, audit, and diagnose—they never modify cloud state or run destructive commands.
+3. **Golden-file & contract regression tests:** CI verifies not only YAML frontmatter and links, but also per-skill **contract tests** ([`tests/`](tests/test_contracts.py)) so prose edits cannot quietly weaken safety rules.
+4. **Read-only & advisory:** Skills summarize, audit, and diagnose—they never modify cloud state or run destructive commands.
 
 ---
 
@@ -117,7 +118,10 @@ sre-agent-skills/
 ├── examples/                          # Anonymized real-world input/output samples
 ├── scripts/
 │   ├── scrub_secrets.py               # Zero-dependency local pre-LLM log & config secret scrubber
-│   └── validate_skills.py             # Zero-dependency repo validator
+│   └── validate_skills.py             # Zero-dependency repo & contract validator
+├── tests/
+│   ├── golden/skill_contracts.json    # Per-skill golden scenarios & invariant expectations
+│   └── test_contracts.py              # Contract regression & scrubber test suite
 ├── skills/                            # 19 standalone SKILL.md packages
 │   ├── blameless-postmortem-reviewer/SKILL.md
 │   ├── cicd-job-failure-diagnoser/SKILL.md
@@ -149,16 +153,18 @@ sre-agent-skills/
 
 ## Local Validation
 
-Every push and pull request runs [`scripts/validate_skills.py`](scripts/validate_skills.py) via GitHub Actions to verify:
+Every push and pull request runs [`scripts/validate_skills.py`](scripts/validate_skills.py) and [`tests/test_contracts.py`](tests/test_contracts.py) via GitHub Actions to verify:
 - Valid YAML frontmatter (`name`, `description`, kebab-case folder match, length bounds)
 - Required Markdown sections (`# Title`, `## Instructions`, `## Output Format`, `## Rules`)
+- Uniform **`Input Complete?`** verdict field and per-skill **golden-file guardrail contracts**
 - Zero broken relative links across docs and examples
-- Basic accidental secret / token pattern checks
+- Pre-LLM scrubber coverage (vendor tokens, CI env assignments, sensitive headers, base64 blobs) & repo secret hygiene
 
 Run it locally with Python 3 (no external packages needed):
 
 ```bash
 python scripts/validate_skills.py
+python -m unittest discover -s tests -v
 ```
 
 ### Pre-LLM Secret Scrubbing (Pre-Paste vs. Post-Ingestion Boundary)

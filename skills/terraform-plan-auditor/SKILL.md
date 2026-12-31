@@ -28,6 +28,7 @@ Review the visible `terraform plan` (or `tofu plan`) output from a PR comment, C
 ### Approval Verdict
 - **Recommendation:** <GO | GO WITH CAUTION | HOLD — NEEDS FIX>
 - **Plan Summary:** `<X> to add, <Y> to change, <Z> to destroy` (or `Counts not fully shown`)
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Downtime / Data-Loss Risk:** <None | Low | Medium | High>
 
 ### Destructive & Replacement Changes (`-/+`, `+/-`, `-`)
@@ -43,5 +44,5 @@ Review the visible `terraform plan` (or `tofu plan`) output from a PR comment, C
 - 3–5 concrete checks (`moved` block added, DB snapshot taken, confirm target workspace/account, check truncated output if collapsed).
 
 ## Rules
-- If the plan output is truncated or folded, explicitly state which resources were not visible and do **not** give an unconditional `GO`.
+- If `Input Complete?` is `Partial / Truncated`, explicitly state which lines/sections were visible and which resources could not be inspected, and **downgrade `Recommendation` to `HOLD`** (never issue an unconditional `GO`).
 - Never invent attributes or plan counts missing from the input.

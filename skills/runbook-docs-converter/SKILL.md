@@ -23,6 +23,7 @@ Turn the current documentation page, setup guide, or how-to article into a conci
 
 ### Goal & Scope
 - **Task:** <1-line summary>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Estimated Risk:** <Low | Medium | High (downtime/state change)>
 
 ### 1. Prerequisites & Permissions
@@ -44,5 +45,5 @@ Turn the current documentation page, setup guide, or how-to article into a conci
 - 1–3 gaps or outdated steps noticed on the page (e.g., deprecated flags, missing cleanup, hardcoded region/account assumptions).
 
 ## Rules
-- Never guess missing permissions or commands—flag gaps explicitly instead of filling them in from memory.
+- Never guess missing permissions or commands—flag gaps explicitly instead of filling them in from memory, and mark missing doc sections clearly if `Input Complete?` is `Partial / Truncated`.
 - Keep the runbook clean and copy-paste-friendly for Notion, Obsidian, Confluence, or Markdown repos.

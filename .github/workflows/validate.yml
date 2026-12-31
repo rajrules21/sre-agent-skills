@@ -28,3 +28,6 @@ jobs:
 
       - name: Run skill & hygiene validator
         run: python scripts/validate_skills.py
+
+      - name: Run golden-file contract & scrubber tests
+        run: python -m unittest discover -s tests -v

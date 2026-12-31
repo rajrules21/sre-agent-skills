@@ -27,6 +27,7 @@ Inspect Helm templates (`Chart.yaml`, `values*.yaml`), `helm template` output, o
 
 ### Release Verdict
 - **Status:** <READY | NEEDS FIX | BLOCKED>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Primary Risk:** <1-line rollout, hook, or security summary>
 
 ### Chart & Rollout Findings
@@ -41,5 +42,5 @@ Inspect Helm templates (`Chart.yaml`, `values*.yaml`), `helm template` output, o
 - Rollback trigger verified (`--rollback-on-failure --wait --timeout <duration>`)
 
 ## Rules
-- Never invent chart values, image digests, or release revisions not present in the input.
+- Never invent chart values, image digests, or release revisions not present in the input; if `Input Complete?` is `Partial / Truncated`, do not return an unconditional `READY` status.
 - Separate Helm client/hook errors from application pod readiness failures.

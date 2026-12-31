@@ -27,6 +27,7 @@ Analyze the visible CI/CD build or deployment log page and skip cascading noise 
 ### Failure Snapshot
 - **Pipeline / Step:** <job or step name>
 - **Category:** <primary failure bucket>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Transient / Flaky?:** <Likely Transient (safe to retry) | Deterministic (code/config fix needed)>
 
 ### First Real Error
@@ -45,4 +46,4 @@ Analyze the visible CI/CD build or deployment log page and skip cascading noise 
 
 ## Rules
 - Flag any accidentally exposed credentials/tokens immediately at the top with a **rotation warning**.
-- If the log output is truncated or folded, state clearly which section needs to be expanded to confirm the cause.
+- If `Input Complete?` is `Partial / Truncated` or the log is folded, state clearly which section needs to be expanded before declaring a deterministic root cause.

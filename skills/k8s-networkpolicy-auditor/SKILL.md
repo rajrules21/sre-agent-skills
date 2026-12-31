@@ -26,6 +26,7 @@ Inspect `NetworkPolicy` manifests (often alongside `Service`, `Deployment`, and 
 
 ### Policy Verdict
 - **Status:** <PASS | RISK — BREAKS TRAFFIC | OVER-PERMISSIVE>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **CNI / Platform:** <GKE Calico / Dataplane V2 / EKS / AKS / Unknown>
 
 ### Blocking & Connectivity Risks
@@ -38,5 +39,5 @@ Inspect `NetworkPolicy` manifests (often alongside `Service`, `Deployment`, and 
 - Exact `kubectl` / `helm test` / DNS lookup checks (`nslookup kubernetes.default` or `kubectl exec ... -- getent hosts <svc>`) to confirm fix in-cluster.
 
 ## Rules
-- Never invent CNI plugins, cluster CIDRs, or namespace labels not shown in the manifest or diagnostics.
+- Never invent CNI plugins, cluster CIDRs, or namespace labels not shown in the manifest or diagnostics; withhold `PASS` if `Input Complete?` is `Partial / Truncated`.
 - Always explicitly distinguish Service `port` from Pod `targetPort` when analyzing `ingress.ports`.

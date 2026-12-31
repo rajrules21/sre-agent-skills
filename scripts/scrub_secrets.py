@@ -60,6 +60,27 @@ SCRUB_RULES: tuple[tuple[str, re.Pattern[str], str], ...] = (
         ),
         r"\1[REDACTED:QUERY_SECRET]",
     ),
+    (
+        "Sensitive HTTP Header",
+        re.compile(
+            r"(?i)((?:X-Api-Key|X-Auth-Token|X-CSRF-Token|Proxy-Authorization|Cookie|Set-Cookie)\s*:\s*)(?!\[REDACTED:)[^\r\n]+"
+        ),
+        r"\1[REDACTED:HEADER_SECRET]",
+    ),
+    (
+        "Env Secret Assignment",
+        re.compile(
+            r"""(?i)(\b(?:[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PASSWD|PWD|API_KEY|ACCESS_KEY|PRIVATE_KEY|CLIENT_SECRET|SIGNING_KEY|WEBHOOK_URL|DATABASE_URL|CONN_STR|AUTH_HEADER)[A-Z0-9_]*)\s*(?:=|:)\s*)(?!\[REDACTED:|\$\{\{|\$\(|\<|true\b|false\b|null\b|none\b|""|'')("[^"\r\n]{8,}"|'[^'\r\n]{8,}'|[^\s"'`,;]{8,})"""
+        ),
+        r"\1[REDACTED:ENV_SECRET]",
+    ),
+    (
+        "Base64 Encoded Secret Blob",
+        re.compile(
+            r"(?<![A-Za-z0-9+/:])(?:ewog[A-Za-z0-9+/=_-]{24,}|[A-Za-z0-9+/]{36,}={1,2})(?![A-Za-z0-9+/=])"
+        ),
+        "[REDACTED:BASE64_BLOB]",
+    ),
 )
 
 

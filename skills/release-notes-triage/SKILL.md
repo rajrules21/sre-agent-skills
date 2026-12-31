@@ -20,6 +20,7 @@ Review the current release notes, changelog, GitHub release page, or upgrade gui
 ### Release Snapshot
 - **Project / Tool:** <name>
 - **Version:** <old → new, if shown>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Upgrade Risk:** <Low | Medium | High> — <1-line reason>
 
 ### Breaking Changes (Action Required)
@@ -39,5 +40,5 @@ Review the current release notes, changelog, GitHub release page, or upgrade gui
 - Step-by-step commands or checks (backup/plan, staging test, exact CLI/Helm/Terraform commands, rollback note).
 
 ## Rules
-- Keep output crisp and scannable with tables or bullets.
+- Keep output crisp and scannable with tables or bullets; state clearly if `Input Complete?` is `Partial / Truncated`.
 - Highlight any mention of `default behavior changed`, `removed`, `renamed`, `requires`, or `CVE` immediately near the top.

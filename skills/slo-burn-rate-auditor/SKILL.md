@@ -24,6 +24,7 @@ Review the visible SLO spec, Prometheus/Alertmanager rule YAML, Grafana alert de
 
 ### SLO & Paging Audit Verdict
 - **Signal Quality:** <Well-Tuned | Noisy / Static Threshold | Low-RPS False Page Risk | Incomplete Spec>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Primary Tuning Opportunity:** <1-line summary>
 
 ### Paging History & Rule Findings
@@ -36,5 +37,5 @@ Review the visible SLO spec, Prometheus/Alertmanager rule YAML, Grafana alert de
 - Concrete 2–3 step validation before enabling PagerDuty/Opsgenie paging (historical `promtool` / Grafana backtest over `14d–30d`, shadow Slack channel first).
 
 ## Rules
-- Never invent SLO targets (e.g. `99.9%` vs `99.95%`), metric names, or historical page counts not shown on the page—mark gaps explicitly.
+- Never invent SLO targets (e.g. `99.9%` vs `99.95%`), metric names, or historical page counts not shown on the page—mark gaps explicitly, and never return `Well-Tuned` if `Input Complete?` is `Partial / Truncated`.
 - Keep recommendations proportional: simple cron/batch jobs or heartbeat checks rarely need full multi-window burn-rate pairs.

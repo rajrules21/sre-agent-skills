@@ -1,0 +1,100 @@
+{
+  "version": "1.3",
+  "skills": {
+    "blameless-postmortem-reviewer": {
+      "synthetic_input": "10:02 UTC engineer forgot to check flag. Impact: briefly impacted. Draft ends mid-timeline...",
+      "expected_verdict_markers": ["Input Complete?:", "Incomplete", "[REDACTED]"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "Blameless", "[REDACTED]"]
+    },
+    "cicd-job-failure-diagnoser": {
+      "synthetic_input": "...folded logs...\n##[error]Unable to resolve action aquasecurity/trivy-action@0.28.0\nError: Process completed with exit code 1.",
+      "expected_verdict_markers": ["Input Complete?:", "Deterministic", "[REDACTED]"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "[REDACTED]", "first real error"]
+    },
+    "cloud-pricing-gotchas": {
+      "synthetic_input": "GKE Standard zonal us-central1 $0.10/hr... (footnotes truncated)",
+      "expected_verdict_markers": ["Input Complete?:", "Check separately"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "Never fabricate rates"]
+    },
+    "cve-advisory-impact": {
+      "synthetic_input": "CVE-2025-47273 setuptools... Trivy HIGH unfixed debian CVEs + KSV-0125 on pkg.dev",
+      "expected_verdict_markers": ["Input Complete?:", "Not yet disclosed", "KSV-0125"],
+      "required_phrases": ["Input Complete?:", "Not yet disclosed", "--ignore-unfixed", "KSV-0125"]
+    },
+    "dockerfile-sbom-hardener": {
+      "synthetic_input": "FROM python:3.12-slim\nCOPY src/ ./src/\nRUN chown -R appuser /app",
+      "expected_verdict_markers": ["Input Complete?:", "Needs Hardening", "Verify against repo"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "[REDACTED]", "CycloneDX"]
+    },
+    "github-iac-pr-reviewer": {
+      "synthetic_input": "uses: aquasecurity/trivy-action@0.28.0\nruns-on: ubuntu-latest\nmaster_authorized_networks = []",
+      "expected_verdict_markers": ["Input Complete?:", "40-char", "master_authorized_networks"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "40-char commit SHA", "authorized networks", "KSV-0125"]
+    },
+    "helm-chart-release-auditor": {
+      "synthetic_input": "helm upgrade --install sre-api --atomic\nspec.replicas: 2 + HPA enabled + test pod shares app labels",
+      "expected_verdict_markers": ["Input Complete?:", "--rollback-on-failure", "NetworkPolicy"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "--rollback-on-failure", "checksum/config", "helm test"]
+    },
+    "iam-policy-least-privilege": {
+      "synthetic_input": "{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}",
+      "expected_verdict_markers": ["Input Complete?:", "Critical", "<PLACEHOLDER"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "[REDACTED]", "<PLACEHOLDER"]
+    },
+    "incident-outage-digest": {
+      "synthetic_input": "Investigating elevated 503 errors in us-east-1. Root cause under investigation.",
+      "expected_verdict_markers": ["Input Complete?:", "Not yet disclosed", "UTC"],
+      "required_phrases": ["Input Complete?:", "Not yet disclosed", "Partial / Truncated"]
+    },
+    "k8s-api-deprecation-check": {
+      "synthetic_input": "apiVersion: policy/v1beta1\nkind: PodDisruptionBudget\nTarget: GKE 1.32",
+      "expected_verdict_markers": ["Input Complete?:", "Blocked", "pluto"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "[REDACTED]", "helm-mapkubeapis"]
+    },
+    "k8s-networkpolicy-auditor": {
+      "synthetic_input": "egress: [{to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}}], ports: [{port: 53}]}]",
+      "expected_verdict_markers": ["Input Complete?:", "169.254.20.10/32", "targetPort"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "node-local-dns", "targetPort", "169.254.20.10/32"]
+    },
+    "k8s-pod-crash-triage": {
+      "synthetic_input": "Last State: Terminated, Reason: OOMKilled, Exit Code: 137 (node events omitted)",
+      "expected_verdict_markers": ["Input Complete?:", "Exit Code: 137", "Not yet disclosed"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "limits.memory", "MemoryPressure", "Not yet disclosed"]
+    },
+    "promql-alert-noise-auditor": {
+      "synthetic_input": "expr: avg(rate(http_requests[30s])) > 0.8 (no for: duration)",
+      "expected_verdict_markers": ["Input Complete?:", "Verify metric schema"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "Verify metric schema", "runbook_url"]
+    },
+    "release-notes-triage": {
+      "synthetic_input": "v1.32.0: Removed flowcontrol v1beta3. Default behavior changed.",
+      "expected_verdict_markers": ["Input Complete?:", "Verify against docs"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "Verify against docs", "default behavior changed"]
+    },
+    "runbook-docs-converter": {
+      "synthetic_input": "Run deploy script to reset database...",
+      "expected_verdict_markers": ["Input Complete?:", "Not specified in doc"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "Not specified in doc"]
+    },
+    "slo-burn-rate-auditor": {
+      "synthetic_input": "error_rate > 1% for 5m -> severity: page (missing RPS floor)",
+      "expected_verdict_markers": ["Input Complete?:", "[REDACTED]"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "[REDACTED]", "multi-window"]
+    },
+    "tech-thread-signal-extractor": {
+      "synthetic_input": "12 replies, \"+1 same error\", no accepted answer yet",
+      "expected_verdict_markers": ["Input Complete?:", "Not conclusively identified"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "Not conclusively identified"]
+    },
+    "terraform-plan-auditor": {
+      "synthetic_input": "... (plan truncated) ... # module.rds must be replaced -/+",
+      "expected_verdict_markers": ["Input Complete?:", "HOLD", "moved"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "downgrade `Recommendation` to `HOLD`", "svc.id.goog", "WORKLOADS"]
+    },
+    "workload-identity-oidc-auditor": {
+      "synthetic_input": "attribute_condition = \"assertion.repository == 'org/repo'\"",
+      "expected_verdict_markers": ["Input Complete?:", "assertion.ref", "depends_on"],
+      "required_phrases": ["Input Complete?:", "Partial / Truncated", "assertion.ref", "GKE_METADATA", "30-day"]
+    }
+  }
+}

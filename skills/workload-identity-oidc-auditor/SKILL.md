@@ -27,6 +27,7 @@ Inspect Terraform/Bicep/YAML or IAM CLI outputs for **keyless CI/CD authenticati
 
 ### Federation Risk Verdict
 - **Overall Risk:** <Low | Medium | High | Critical>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Keyless Status:** <No static JSON keys | Static secrets/keys detected>
 
 ### OIDC Trust & Impersonation Findings
@@ -40,4 +41,5 @@ Inspect Terraform/Bicep/YAML or IAM CLI outputs for **keyless CI/CD authenticati
 
 ## Rules
 - Redact any leaked tokens, private keys, or full project secrets immediately with `[REDACTED]`.
+- If `Input Complete?` is `Partial / Truncated`, never issue a `Low` verdict without listing the unshown IAM bindings or trust conditions.
 - Never recommend switching back to long-lived JSON/IAM access keys as a workaround.

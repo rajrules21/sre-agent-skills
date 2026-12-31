@@ -24,6 +24,7 @@ Inspect the open Pull Request, commit, or diff for infrastructure-as-code and de
 
 ### Risk Rating
 - **Overall Risk:** <Low | Medium | High | Blocker> — <1-line reason>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Blast Radius:** <affected resources, environments, or downtime risk>
 
 ### Critical / Blocker Findings
@@ -39,4 +40,4 @@ Inspect the open Pull Request, commit, or diff for infrastructure-as-code and de
 - 3–5 concrete checks (`terraform plan` shows no unexpected `destroy`/`replace`, staging smoke test, rollback path confirmed, etc.).
 
 ## Rules
-- Never invent lines of code that are not visible on the page; if a PR is truncated or partially collapsed, state clearly what could not be reviewed.
+- Never invent lines of code that are not visible on the page; if `Input Complete?` is `Partial / Truncated` (PR collapsed or diff truncated), explicitly state what could not be reviewed and withhold an unqualified approval.

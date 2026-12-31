@@ -19,6 +19,7 @@ Read the current technical discussion (GitHub Issue, Stack Overflow post, Reddit
 
 ### Problem & Error
 - **Context / Stack:** <tools, cloud, OS, versions mentioned>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Symptom / Exact Error:** <verbatim error snippet if present>
 
 ### Confirmed Root Cause
@@ -35,5 +36,5 @@ Read the current technical discussion (GitHub Issue, Stack Overflow post, Reddit
 - Direct links mentioned in the thread (docs, GitHub PRs, commits, status pages).
 
 ## Rules
-- Do not summarize jokes, frustration, or duplicate "same here" posts.
+- Do not summarize jokes, frustration, or duplicate "same here" posts; note clearly if replies are collapsed when `Input Complete?` is `Partial / Truncated`.
 - If the thread has **no working fix yet**, say so explicitly in the first line so the reader doesn't waste time.

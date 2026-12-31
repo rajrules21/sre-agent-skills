@@ -105,6 +105,9 @@ def validate_skill_file(skill_md: Path, repo_root: Path) -> dict[str, Any]:
         if heading not in rest:
             errors.append(f"Missing required section heading: '{heading}'.")
 
+    if "## Output Format" in rest and "Input Complete?:" not in rest:
+        errors.append("Missing required output contract field: 'Input Complete?:'.")
+
     line_count = len(text.splitlines())
     if line_count > 300:
         warnings.append(f"Skill is long ({line_count} lines); consider keeping under 300 lines.")

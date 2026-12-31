@@ -24,6 +24,7 @@ Analyze the current cloud service pricing page (AWS, Azure, GCP, Cloudflare, etc
 ### Headline Price Summary
 - **Service & Region:** <service name + region shown>
 - **Billing Model:** <per-hour | per-request | per-GB | flat tier>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Free Tier:** <limits, or `None listed`>
 
 ### Hidden Cost Traps to Watch
@@ -36,5 +37,5 @@ Analyze the current cloud service pricing page (AWS, Azure, GCP, Cloudflare, etc
 - 2–4 actionable ways to avoid bill shock (auto-shutdown, lifecycle rules, right-sizing, VPC endpoints, reservation options).
 
 ## Rules
-- Never fabricate rates or regional prices that are not on the page.
+- Never fabricate rates or regional prices that are not on the page; note clearly if `Input Complete?` is `Partial / Truncated` (for example collapsed footnote pricing).
 - Highlight the single biggest potential surprise on the bill in **bold**.

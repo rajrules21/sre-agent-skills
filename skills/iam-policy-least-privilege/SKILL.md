@@ -23,6 +23,7 @@ Review the visible cloud identity/permission policy (AWS IAM JSON, Azure RBAC ro
 
 ### Risk Assessment
 - **Overall Risk:** <Low | Medium | High | Critical> — <1-line reason>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Platform:** <AWS | Azure | GCP | Kubernetes RBAC | Unknown>
 
 ### Critical Over-Permission & Escalation Findings
@@ -39,4 +40,5 @@ Review the visible cloud identity/permission policy (AWS IAM JSON, Azure RBAC ro
 
 ## Rules
 - Never invent account IDs, ARNs, subscription IDs, or project IDs—use explicit placeholders.
+- If `Input Complete?` is `Partial / Truncated`, never issue a clean `Low` risk sign-off without stating which policy statements or bindings were missing.
 - Never claim a policy is "100% secure" without verifying runtime usage logs.

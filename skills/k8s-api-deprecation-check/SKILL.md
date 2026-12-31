@@ -26,6 +26,7 @@ Analyze the visible Kubernetes manifests, Helm charts/templates, Terraform Kuber
 
 ### Upgrade Readiness Verdict
 - **Upgrade Risk:** <Blocked (Removed APIs Present) | Warning (Deprecated APIs Present) | Needs Live Cluster Scan | Clean>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Target Cluster / Version:** <stated EKS/AKS/GKE version or `Not stated — verify target version`>
 
 ### Affected Resources Table
@@ -39,5 +40,5 @@ Analyze the visible Kubernetes manifests, Helm charts/templates, Terraform Kuber
 - Safe verification tools/commands to catch live objects + Helm release metadata missed in static Git (`pluto detect-helm`, `kubent`, `kubectl get --raw /metrics` deprecation warnings).
 
 ## Rules
-- Never guess whether a live cluster contains old Helm releases or orphaned CRDs not visible in the pasted files—explicitly tell the operator to run `pluto` or `kubent` against the target cluster.
+- Never guess whether a live cluster contains old Helm releases or orphaned CRDs not visible in the pasted files—explicitly tell the operator to run `pluto` or `kubent` against the target cluster, and downgrade `Clean` if `Input Complete?` is `Partial / Truncated`.
 - Never repeat embedded secrets or bearer tokens—emit `[REDACTED]` and raise a rotation warning.

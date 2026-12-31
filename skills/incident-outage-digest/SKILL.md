@@ -19,6 +19,7 @@ Analyze the current status page, incident report, or post-mortem and produce a c
 ### Summary
 - **Service / Provider:** <name>
 - **Status:** <Investigating | Identified | Monitoring | Resolved | Scheduled>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Severity / Scope:** <regions, tiers, APIs, or components affected>
 - **Duration:** <start → end, plus total time if known>
 
@@ -39,5 +40,5 @@ Analyze the current status page, incident report, or post-mortem and produce a c
 - 2–4 actionable lessons (alerting gap, circuit breaker, multi-region failover, quota check, dependency pinning, rollback drill).
 
 ## Rules
-- Never fabricate error codes, metrics, or root causes missing from the page.
+- Never fabricate error codes, metrics, or root causes missing from the page; mark unprinted history as `Not yet disclosed` when `Input Complete?` is `Partial / Truncated`.
 - Call out clearly if the incident is a recurring pattern or involves an upstream third-party outage.

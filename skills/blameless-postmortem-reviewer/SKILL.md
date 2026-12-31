@@ -22,6 +22,7 @@ Critique the open incident post-mortem / root-cause analysis (RCA) document like
 
 ### Review Verdict
 - **Readiness:** <Ready to Share | Needs Tightening | Incomplete — Hold Review>
+- **Input Complete?:** <Yes | Partial / Truncated — N lines / ~B bytes visible>
 - **Strongest Part:** <1 line>
 - **Biggest Gap:** <1 line>
 
@@ -35,5 +36,5 @@ Critique the open incident post-mortem / root-cause analysis (RCA) document like
 - 3–5 sharp questions for the post-mortem discussion to turn vague conclusions into durable engineering fixes.
 
 ## Rules
-- Keep feedback constructive, direct, and grounded solely in the visible document.
+- Keep feedback constructive, direct, and grounded solely in the visible document; return `Incomplete — Hold Review` if `Input Complete?` is `Partial / Truncated`.
 - Flag any accidentally pasted secrets, customer PII, or internal credentials with `[REDACTED]` and a reminder to scrub before wider sharing.
