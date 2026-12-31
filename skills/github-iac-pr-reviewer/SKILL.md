@@ -11,8 +11,10 @@ Inspect the open Pull Request, commit, or diff for infrastructure-as-code and de
 
 1. Focus on **Terraform/OpenTofu**, **Kubernetes/Helm manifests**, **Dockerfiles**, **GitHub Actions / GitLab CI / Azure Pipelines**, and **cloud IAM/network policies**.
 2. Call out any change that could trigger **resource replacement/deletion** (for example: renaming resources without `moved` blocks, changing immutable fields like subnet CIDR/KMS key/cluster name).
-3. Check container & pipeline hygiene:
-   - Unpinned image tags (`:latest`) or unpinned GitHub Actions (`@main` instead of SHA/tag)
+3. Check container, CI runner, & pipeline hygiene:
+   - Unpinned image tags (`:latest`) or unpinned GitHub Actions (`@main` or mutable version tags—require **full 40-char commit SHAs** with a `# vX.Y.Z` comment, and watch for missing `v` prefixes like `@0.28.0` that fail `Unable to resolve action`)
+   - Private cluster vs public CI runner mismatch: workflows calling `kubectl`/`helm` from public `ubuntu-latest` runners against a private GKE/EKS/AKS control plane will hit `:443 i/o timeout` unless authorized networks, self-hosted runners, or a bastion/tunnel are configured
+   - `trivy config` / Checkov IaC false positives vs real risks: distinguish trusted private registries (`KSV-0125` for `pkg.dev` / `gcr.io`) and pod-vs-container `securityContext` overrides (`KSV-01010`, `KSV-0110`) from genuine root/hostNetwork exposures
    - Containers running as `root` or missing `readOnlyRootFilesystem` / resource `requests` & `limits`
    - Missing SBOM / vulnerability scan steps on image build workflows
 4. Flag security risks immediately: public exposure (`0.0.0.0/0`), wildcard IAM (`*`), hardcoded secrets/tokens, disabled TLS verification, or overly broad RBAC (`cluster-admin`).

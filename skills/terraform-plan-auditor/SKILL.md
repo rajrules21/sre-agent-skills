@@ -12,11 +12,14 @@ Review the visible `terraform plan` (or `tofu plan`) output from a PR comment, C
 1. Summarize the exact plan counts (`add`, `change`, `destroy`) only as shown—never invent missing numbers.
 2. Separate **in-place updates (`~`)** from **forces replacement (`-/+` or `+/-`)** and **pure deletions (`-`)**.
 3. Call out **high-risk stateful resources** immediately: databases (RDS, Cloud SQL, Azure SQL, Cosmos), storage buckets/disks, VPCs/subnets, Kubernetes clusters/node pools, IAM roles, KMS keys, and DNS zones.
-4. Check for missing safety mechanisms when replacements/deletes appear:
+4. Check for missing safety mechanisms & provider ordering traps when changes/replacements/deletes appear:
    - Missing `moved {}` block after a rename/refactor
    - Missing `lifecycle { prevent_destroy = true }` on stateful data stores
    - Missing `create_before_destroy = true` on ingress/load-balancer/TLS resources
    - Drift caused by console edits or tag noise
+   - **Greenfield Workload Identity ordering race:** `*.svc.id.goog[...]` (`google_service_account_iam_member`) created in the same apply as a new GKE cluster must explicitly `depends_on` the cluster, or apply fails with `Identity Pool does not exist`
+   - **Deprecated GKE / provider component flags:** e.g., `monitoring_config.enable_components` including `"WORKLOADS"` when `managed_prometheus` is enabled (`Error 400: badRequest` on modern GKE)
+   - **Destroy-plan (`-`) & teardown footguns:** `google_iam_workload_identity_pool` deletion triggers a 30-day soft-delete ID lock (use unique prefix/random suffix if rebuilding fast); `deletion_protection = true` blocks cluster/DB teardown; Kubernetes `LoadBalancer` / `Ingress` / Helm releases must be deleted *before* `terraform destroy` tears down VPCs/clusters to avoid orphaned LBs or VPC dependency hangs
 5. Flag security regressions: new `0.0.0.0/0` ingress rules, public storage exposure, wildcard IAM (`*`), disabled encryption/logging, or newly unprotected ports (`22`, `3389`, `5432`, `6379`).
 6. Redact any plaintext secrets or sensitive values with `[REDACTED]` and flag them for migration to `sensitive = true` / Secrets Manager / Key Vault.
 

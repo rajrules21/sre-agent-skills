@@ -9,7 +9,7 @@
   <a href="#1-google-chrome-chromeskillsyourskills"><img src="https://img.shields.io/badge/Chrome-Skills%20Ready-4285F4?logo=googlechrome&amp;logoColor=white" alt="Chrome Skills Ready" /></a>
 </p>
 
-A curated, production-minded pack of **16 reusable `SKILL.md` operational workflows** spanning the full **Site Reliability Engineering (SRE), Platform Engineering, DevSecOps, and FinOps lifecycle**.
+A curated, production-minded pack of **19 reusable `SKILL.md` operational workflows** spanning the full **Site Reliability Engineering (SRE), Platform Engineering, DevSecOps, and FinOps lifecycle**.
 
 Follows the open **Agent Skills (`SKILL.md`)** format so every skill works directly inside **Google Chrome (`chrome://skills/yourSkills`)**, **Antigravity**, **Gemini CLI**, **Claude Code**, **Cursor**, and any compatible agent runtime—no fragile browser extensions or vendor lock-in.
 
@@ -34,35 +34,38 @@ Every skill here applies **three strict engineering guardrails**:
 
 ---
 
-## Skill Catalog (16 Lifecycle Workflows)
+## Skill Catalog (19 Lifecycle Workflows)
 
 ### Build, Ship & Secure
-| Skill | Use It On | Key Output | Chrome Auto-Apply? |
-| :--- | :--- | :--- | :--- |
-| [**`dockerfile-sbom-hardener`**](skills/dockerfile-sbom-hardener/SKILL.md) | Dockerfiles, container repos, build configs | Multi-stage, non-root, pinning, drop-in rewrite, **Syft/Trivy SBOM CI snippet** | Manual (`/` trigger) |
-| [**`github-iac-pr-reviewer`**](skills/github-iac-pr-reviewer/SKILL.md) | Terraform, Helm, K8s YAML, Dockerfile, CI PRs | Destructive replacements, IAM/network risks, unpinned `:latest` tags, SBOM hygiene | Manual (`/` trigger) |
-| [**`terraform-plan-auditor`**](skills/terraform-plan-auditor/SKILL.md) | `terraform plan` / `tofu plan` logs & PR comments | `GO` / `HOLD` verdict, `-/+` replacements, state/data-loss risks, `prevent_destroy` checks | Manual (`/` trigger) |
-| [**`iam-policy-least-privilege`**](skills/iam-policy-least-privilege/SKILL.md) | AWS IAM JSON, Azure RBAC, GCP/K8s RBAC | Wildcard & privilege-escalation paths, OIDC vs. static keys, scoped policy draft | Manual (`/` trigger) |
-| [**`cve-advisory-impact`**](skills/cve-advisory-impact/SKILL.md) | NVD, GitHub Security Advisories, vendor bulletins | Exploitability vs. CVSS, affected/fixed versions, container/SBOM rebuild check | Optional (Recommended) |
-| [**`release-notes-triage`**](skills/release-notes-triage/SKILL.md) | Kubernetes, Terraform, Docker, cloud changelogs | Upgrade risk, breaking changes, deprecations, CVEs/SBOM flags, checklist | Optional (Recommended) |
-| [**`k8s-api-deprecation-check`**](skills/k8s-api-deprecation-check/SKILL.md) | K8s YAML, Helm templates, EKS/AKS/GKE upgrade notes | Removed/deprecated `apiVersion` catches, Helm `mapkubeapis` tips, spec migration diffs | Manual (`/` trigger) |
+| Skill | Chrome Emoji | Use It On | Key Output | Chrome Auto-Apply? |
+| :--- | :---: | :--- | :--- | :--- |
+| <img src="assets/icons/dockerfile-sbom-hardener.svg" width="20" height="20" align="absmiddle" alt="" /> [**`dockerfile-sbom-hardener`**](skills/dockerfile-sbom-hardener/SKILL.md) | 🐳 | Dockerfiles, container repos, build configs | Multi-stage, non-root, pinning, drop-in rewrite, **Syft/Trivy SBOM CI snippet** | Manual (`/` trigger) |
+| <img src="assets/icons/github-iac-pr-reviewer.svg" width="20" height="20" align="absmiddle" alt="" /> [**`github-iac-pr-reviewer`**](skills/github-iac-pr-reviewer/SKILL.md) | 🔀 | Terraform, Helm, K8s YAML, Dockerfile, CI PRs | Destructive replacements, IAM/network risks, SHA-pinning, SBOM hygiene | Manual (`/` trigger) |
+| <img src="assets/icons/terraform-plan-auditor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`terraform-plan-auditor`**](skills/terraform-plan-auditor/SKILL.md) | 🏗️ | `terraform plan` / `tofu plan` logs & PR comments | `GO` / `HOLD` verdict, `-/+` replacements, ordering races, `prevent_destroy` checks | Manual (`/` trigger) |
+| <img src="assets/icons/iam-policy-least-privilege.svg" width="20" height="20" align="absmiddle" alt="" /> [**`iam-policy-least-privilege`**](skills/iam-policy-least-privilege/SKILL.md) | 🔐 | AWS IAM JSON, Azure RBAC, GCP/K8s RBAC | Wildcard & privilege-escalation paths, OIDC vs. static keys, scoped policy draft | Manual (`/` trigger) |
+| <img src="assets/icons/cve-advisory-impact.svg" width="20" height="20" align="absmiddle" alt="" /> [**`cve-advisory-impact`**](skills/cve-advisory-impact/SKILL.md) | 🛡️ | NVD, GitHub Security Advisories, Trivy scans | Exploitability vs. CVSS, fixable vs. unfixed CVEs, container/SBOM rebuild check | Optional (Recommended) |
+| <img src="assets/icons/release-notes-triage.svg" width="20" height="20" align="absmiddle" alt="" /> [**`release-notes-triage`**](skills/release-notes-triage/SKILL.md) | 🏷️ | Kubernetes, Terraform, Docker, cloud changelogs | Upgrade risk, breaking changes, deprecations, CVEs/SBOM flags, checklist | Optional (Recommended) |
+| <img src="assets/icons/k8s-api-deprecation-check.svg" width="20" height="20" align="absmiddle" alt="" /> [**`k8s-api-deprecation-check`**](skills/k8s-api-deprecation-check/SKILL.md) | ⚠️ | K8s YAML, Helm templates, EKS/AKS/GKE upgrade notes | Removed/deprecated `apiVersion` catches, Helm `mapkubeapis` tips, spec migration diffs | Manual (`/` trigger) |
+| <img src="assets/icons/helm-chart-release-auditor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`helm-chart-release-auditor`**](skills/helm-chart-release-auditor/SKILL.md) | ⚓ | Helm charts, `values*.yaml`, `helm upgrade`/`test` logs | `--rollback-on-failure` hygiene, hook label isolation, PDB/HPA checks, ConfigMap checksums | Manual (`/` trigger) |
+| <img src="assets/icons/k8s-networkpolicy-auditor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`k8s-networkpolicy-auditor`**](skills/k8s-networkpolicy-auditor/SKILL.md) | 🕸️ | K8s `NetworkPolicy` YAML, Calico/Cilium/GKE DNS logs | NodeLocal DNS (`53`) & `hostNetwork` traps, `targetPort` fixes, hook isolation, IMDS guard | Manual (`/` trigger) |
+| <img src="assets/icons/workload-identity-oidc-auditor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`workload-identity-oidc-auditor`**](skills/workload-identity-oidc-auditor/SKILL.md) | 🔑 | GitHub OIDC WIF, IRSA, `svc.id.goog` IAM bindings | Branch/`ref` condition pinning, `svc.id.goog` ordering races, `GKE_METADATA`, 30-day soft-delete | Manual (`/` trigger) |
 
 ### Observe, Govern & Document
-| Skill | Use It On | Key Output | Chrome Auto-Apply? |
-| :--- | :--- | :--- | :--- |
-| [**`promql-alert-noise-auditor`**](skills/promql-alert-noise-auditor/SKILL.md) | Prometheus/Alertmanager rules, Grafana alerts | Alert-fatigue check (`for:`, symptom vs. cause, cardinality), cleaner rule rewrite | Manual (`/` trigger) |
-| [**`slo-burn-rate-auditor`**](skills/slo-burn-rate-auditor/SKILL.md) | SLO configs, burn-rate alerts, paging history | Multi-window burn coverage, low-RPS guards, `page` vs. `ticket` tuning | Manual (`/` trigger) |
-| [**`cloud-pricing-gotchas`**](skills/cloud-pricing-gotchas/SKILL.md) | AWS, Azure, GCP, Cloudflare pricing pages | Headline rates, hidden egress/NAT/idle traps, free-tier cliffs, FinOps levers | Manual (`/` trigger) |
-| [**`runbook-docs-converter`**](skills/runbook-docs-converter/SKILL.md) | Dense vendor setup & migration docs | 5-step runbook: prereqs/IAM, dry-run, apply, verify, rollback + doc gaps | Manual (`/` trigger) |
+| Skill | Chrome Emoji | Use It On | Key Output | Chrome Auto-Apply? |
+| :--- | :---: | :--- | :--- | :--- |
+| <img src="assets/icons/promql-alert-noise-auditor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`promql-alert-noise-auditor`**](skills/promql-alert-noise-auditor/SKILL.md) | 📈 | Prometheus/Alertmanager rules, Grafana alerts | Alert-fatigue check (`for:`, symptom vs. cause, cardinality), cleaner rule rewrite | Manual (`/` trigger) |
+| <img src="assets/icons/slo-burn-rate-auditor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`slo-burn-rate-auditor`**](skills/slo-burn-rate-auditor/SKILL.md) | 🔥 | SLO configs, burn-rate alerts, paging history | Multi-window burn coverage, low-RPS guards, `page` vs. `ticket` tuning | Manual (`/` trigger) |
+| <img src="assets/icons/cloud-pricing-gotchas.svg" width="20" height="20" align="absmiddle" alt="" /> [**`cloud-pricing-gotchas`**](skills/cloud-pricing-gotchas/SKILL.md) | 💸 | AWS, Azure, GCP, Cloudflare pricing pages | Headline rates, hidden egress/NAT/idle traps, free-tier cliffs, FinOps levers | Manual (`/` trigger) |
+| <img src="assets/icons/runbook-docs-converter.svg" width="20" height="20" align="absmiddle" alt="" /> [**`runbook-docs-converter`**](skills/runbook-docs-converter/SKILL.md) | 📘 | Dense vendor setup & migration docs | 5-step runbook: prereqs/IAM, dry-run, apply, verify, rollback + doc gaps | Manual (`/` trigger) |
 
 ### Triage, Debug & Learn
-| Skill | Use It On | Key Output | Chrome Auto-Apply? |
-| :--- | :--- | :--- | :--- |
-| [**`k8s-pod-crash-triage`**](skills/k8s-pod-crash-triage/SKILL.md) | `kubectl describe`, events, pod logs | Exit code meaning (`137`/`143`/`1`), root cause, read-only debug cmds, YAML fix | Manual (`/` trigger) |
-| [**`cicd-job-failure-diagnoser`**](skills/cicd-job-failure-diagnoser/SKILL.md) | Failing GitHub Actions, ADO, GitLab CI logs | First real root error, category, secret-leak warning, exact YAML/CLI fix | Manual (`/` trigger) |
-| [**`incident-outage-digest`**](skills/incident-outage-digest/SKILL.md) | Status pages, outage updates, post-mortems | Impact, UTC+IST timeline, root cause, fix/action, prevention takeaways | Optional (Recommended) |
-| [**`blameless-postmortem-reviewer`**](skills/blameless-postmortem-reviewer/SKILL.md) | Draft RCAs / incident retrospectives | Pillar audit, 5-Whys depth, blameless rewrites, owned action items & retro questions | Manual (`/` trigger) |
-| [**`tech-thread-signal-extractor`**](skills/tech-thread-signal-extractor/SKILL.md) | GitHub Issues, Stack Overflow, Reddit threads | Exact error, root cause, confirmed fix vs. unverified workaround, caveats | Manual (`/` trigger) |
+| Skill | Chrome Emoji | Use It On | Key Output | Chrome Auto-Apply? |
+| :--- | :---: | :--- | :--- | :--- |
+| <img src="assets/icons/k8s-pod-crash-triage.svg" width="20" height="20" align="absmiddle" alt="" /> [**`k8s-pod-crash-triage`**](skills/k8s-pod-crash-triage/SKILL.md) | 🚑 | `kubectl describe`, events, pod logs | Exit code meaning (`137`/`143`/`1`), root cause, read-only debug cmds, YAML fix | Manual (`/` trigger) |
+| <img src="assets/icons/cicd-job-failure-diagnoser.svg" width="20" height="20" align="absmiddle" alt="" /> [**`cicd-job-failure-diagnoser`**](skills/cicd-job-failure-diagnoser/SKILL.md) | 🚨 | Failing GitHub Actions, ADO, GitLab CI logs | First real root error, category, secret-leak warning, exact YAML/CLI fix | Manual (`/` trigger) |
+| <img src="assets/icons/incident-outage-digest.svg" width="20" height="20" align="absmiddle" alt="" /> [**`incident-outage-digest`**](skills/incident-outage-digest/SKILL.md) | 📡 | Status pages, outage updates, post-mortems | Impact, UTC+IST timeline, root cause, fix/action, prevention takeaways | Optional (Recommended) |
+| <img src="assets/icons/blameless-postmortem-reviewer.svg" width="20" height="20" align="absmiddle" alt="" /> [**`blameless-postmortem-reviewer`**](skills/blameless-postmortem-reviewer/SKILL.md) | 📝 | Draft RCAs / incident retrospectives | Pillar audit, 5-Whys depth, blameless rewrites, owned action items & retro questions | Manual (`/` trigger) |
+| <img src="assets/icons/tech-thread-signal-extractor.svg" width="20" height="20" align="absmiddle" alt="" /> [**`tech-thread-signal-extractor`**](skills/tech-thread-signal-extractor/SKILL.md) | 🧵 | GitHub Issues, Stack Overflow, Reddit threads | Exact error, root cause, confirmed fix vs. unverified workaround, caveats | Manual (`/` trigger) |
 
 > **Tip:** Enable **auto-apply** in Chrome only for narrow page types (status pages, release notes, CVEs). Keep PR review, Terraform plans, logs, IAM policies, and post-mortems on manual `/` trigger so they only run when you ask.
 
@@ -86,7 +89,8 @@ See exact input → output formatting on anonymized, realistic SRE scenarios:
 1. Download or clone this repository.
 2. Open **`chrome://skills/yourSkills`** (or Chrome Menu → **Extensions and skills** → **Manage skills**).
 3. Import any `skills/<skill-name>/SKILL.md` file (or click **Create skill** and paste its contents).
-4. Invoke it inside the Gemini sidebar with **`/`** (or **`+`**), or toggle **auto-apply** selectively.
+4. **Optional — Add visual card icons in Chrome:** Chrome's `SKILL.md` importer only parses `name` and `description` from frontmatter (image/banner cards on `chrome://skills/browse` are reserved for Google's built-in catalog). To replace the default page icon on your imported cards in `Your skills`, click **Edit** on a skill card, click the smiley icon next to its name, and pick the matching emoji from the **Chrome Emoji** column in the catalog above (e.g., 🐳, 🏗️, 🔐, ⚓, 🕸️, 🔑).
+5. Invoke any skill inside the Gemini sidebar with **`/`** (or **`+`**), or toggle **auto-apply** selectively.
 
 ### 2. Coding Agents (Antigravity / Gemini CLI / Claude Code / Cursor)
 Clone the repo and point your agent's skills directory at `skills/` (or copy individual folders):
@@ -107,29 +111,33 @@ sre-agent-skills/
 │   ├── ISSUE_TEMPLATE/new-skill.yml   # Structured skill proposal template
 │   └── workflows/validate.yml         # CI: SKILL.md schema, link & secret checks
 ├── assets/
+│   ├── icons/                         # 19 custom SVG icon badges for GitHub catalog
 │   ├── hero-banner.svg                # README header visual
 │   └── workflow-overview.svg          # 4-stage SRE execution pipeline diagram
 ├── examples/                          # Anonymized real-world input/output samples
 ├── scripts/
 │   ├── scrub_secrets.py               # Zero-dependency local pre-LLM log & config secret scrubber
 │   └── validate_skills.py             # Zero-dependency repo validator
-├── skills/                            # 16 standalone SKILL.md packages
+├── skills/                            # 19 standalone SKILL.md packages
 │   ├── blameless-postmortem-reviewer/SKILL.md
 │   ├── cicd-job-failure-diagnoser/SKILL.md
 │   ├── cloud-pricing-gotchas/SKILL.md
 │   ├── cve-advisory-impact/SKILL.md
 │   ├── dockerfile-sbom-hardener/SKILL.md
 │   ├── github-iac-pr-reviewer/SKILL.md
+│   ├── helm-chart-release-auditor/SKILL.md
 │   ├── iam-policy-least-privilege/SKILL.md
 │   ├── incident-outage-digest/SKILL.md
 │   ├── k8s-api-deprecation-check/SKILL.md
+│   ├── k8s-networkpolicy-auditor/SKILL.md
 │   ├── k8s-pod-crash-triage/SKILL.md
 │   ├── promql-alert-noise-auditor/SKILL.md
 │   ├── release-notes-triage/SKILL.md
 │   ├── runbook-docs-converter/SKILL.md
 │   ├── slo-burn-rate-auditor/SKILL.md
 │   ├── tech-thread-signal-extractor/SKILL.md
-│   └── terraform-plan-auditor/SKILL.md
+│   ├── terraform-plan-auditor/SKILL.md
+│   └── workload-identity-oidc-auditor/SKILL.md
 ├── CONTRIBUTING.md
 ├── CONTRIBUTORS.md
 ├── LICENSE
